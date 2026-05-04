@@ -1,0 +1,195 @@
+// HealthIQ Prisma schema — SQLite (zero-infra; just a file on disk)
+//
+// SQLite limitations vs Postgres handled here:
+//   - no native enums  -> use String fields with TS-side type unions
+//   - no String[]      -> store JSON-encoded arrays in String fields,
+//                          parsed by the API layer before returning to clients
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("PATIENT")  // 'PATIENT' | 'CLINICIAN' | 'ADMIN'
+  patient   Patient? @relation("UserPatient", fields: [patientId], references: [id])
+  patientId String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Patient {
+  id                String   @id
+  name              String
+  dob               DateTime
+  sex               String
+  mrn               String   @unique
+  primaryConditions String   // JSON-encoded string[]
+  allergies         String   // JSON-encoded string[]
+  primaryProvider   String
+  lastVisit         DateTime
+  avatarColor       String
+
+  user              User?            @relation("UserPatient")
+  vitalsSummary     VitalsSummary?
+  vitalsSeries      VitalsPoint[]
+  labs              LabPanel?
+  medications       Medication[]
+  riskProfile       RiskProfile?
+  appointments      Appointment[]
+  careTeam          CareTeamMember[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model VitalsSummary {
+  id              String  @id @default(cuid())
+  patient         Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId       String  @unique
+  heartRate       Int
+  heartRateUnit   String
+  heartRateTrend  String
+  bloodPressure   String
+  bpUnit          String
+  bpTrend         String
+  glucose         Int
+  glucoseUnit     String
+  glucoseTrend    String
+  spo2            Int
+  spo2Unit        String
+  spo2Trend       String
+  sleep           Float
+  sleepUnit       String
+  sleepTrend      String
+  steps           Int
+  stepsUnit       String
+  stepsTrend      String
+}
+
+model VitalsPoint {
+  id        String   @id @default(cuid())
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String
+  date      DateTime
+  hr        Int
+  systolic  Int
+  diastolic Int
+  glucose   Int
+  steps     Int
+  sleepHrs  Float
+
+  @@index([patientId, date])
+}
+
+model LabPanel {
+  id        String      @id @default(cuid())
+  patient   Patient     @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String      @unique
+  panelDate DateTime
+  results   LabResult[]
+}
+
+model LabResult {
+  id          String   @id @default(cuid())
+  panel       LabPanel @relation(fields: [panelId], references: [id], onDelete: Cascade)
+  panelId     String
+  name        String
+  value       Float
+  unit        String
+  refRange    String
+  flag        String   // 'normal' | 'low' | 'high' | 'critical'
+
+  @@index([panelId])
+}
+
+model Medication {
+  id              String          @id @default(cuid())
+  patient         Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId       String
+  name            String
+  dose            String
+  frequency       String
+  indication      String
+  adherencePct    Int
+  refillDate      DateTime
+  interactionRisk String          // 'low' | 'moderate' | 'high'
+
+  @@index([patientId])
+}
+
+model RiskProfile {
+  id        String      @id @default(cuid())
+  patient   Patient     @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String      @unique
+  summary   String
+  scores    RiskScore[]
+}
+
+model RiskScore {
+  id        String      @id @default(cuid())
+  profile   RiskProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId String
+  name      String
+  value     Float
+  unit      String
+  level     String      // 'low' | 'moderate' | 'elevated' | 'high'
+  drivers   String      // JSON-encoded string[]
+  position  Int         @default(0)
+
+  @@index([profileId, position])
+}
+
+model Appointment {
+  id        String   @id
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String
+  date      DateTime
+  time      String
+  with      String
+  type      String
+  modality  String
+  status    String   // 'upcoming' | 'completed' | 'cancelled'
+
+  @@index([patientId, date])
+}
+
+model CareTeamMember {
+  id        String  @id @default(cuid())
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String
+  name      String
+  role      String
+  phone     String
+  email     String
+
+  @@index([patientId])
+}
+
+// Audit log — every API request hitting a patient resource is recorded.
+// This is the kind of trail HIPAA-regulated systems are required to keep.
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  userEmail String
+  userRole  String
+  method    String   // GET, POST, etc.
+  path      String   // request URL
+  patientId String?  // resource accessed, if any
+  status    Int      // HTTP status
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([patientId])
+}
