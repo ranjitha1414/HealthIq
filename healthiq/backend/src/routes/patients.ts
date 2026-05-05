@@ -1,4 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
+import type { Patient } from '@prisma/client';
 import { prisma } from '../lib/prisma.js';
 import { requireAuth, requireRole, requirePatientAccess } from '../middleware/requireAuth.js';
 
@@ -11,14 +12,16 @@ function parseStringArray(v: unknown): string[] {
   try {
     const parsed = JSON.parse(v);
     return Array.isArray(parsed) ? parsed : [];
-  } catch { return []; }
+  } catch {
+    return [];
+  }
 }
 
-function shapePatient(p: any) {
+function shapePatient(p: Patient) {
   return {
     ...p,
     primaryConditions: parseStringArray(p.primaryConditions),
-    allergies:         parseStringArray(p.allergies)
+    allergies: parseStringArray(p.allergies),
   };
 }
 
@@ -31,7 +34,9 @@ router.get(
     try {
       const patients = await prisma.patient.findMany({ orderBy: { name: 'asc' } });
       res.json(patients.map(shapePatient));
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 
@@ -48,7 +53,9 @@ router.get(
         return;
       }
       res.json(shapePatient(patient));
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 

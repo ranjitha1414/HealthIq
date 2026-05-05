@@ -3,20 +3,28 @@ import { Sparkles, Send } from 'lucide-react';
 import { useChatMutation } from '../hooks/useHealth';
 import { apiErrorMessage } from '../lib/api';
 
-interface ChatMessage { role: 'user' | 'assistant'; content: string }
+interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
 
 const STARTER_PROMPTS = [
   'How is my glucose trending?',
   'Am I missing any medication doses?',
   "What's my cardiovascular risk?",
-  'When is my next appointment?'
+  'When is my next appointment?',
 ];
 
 export default function AIChat({ patientId }: { patientId?: string }) {
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hi — I'm your HealthIQ assistant. Ask me about your vitals, labs, medications, or upcoming visits." }
+    {
+      role: 'assistant',
+      content:
+        "Hi — I'm your HealthIQ assistant. Ask me about your vitals, labs, medications, or upcoming visits.",
+    },
   ]);
   const [input, setInput] = useState<string>('');
+  const [provider, setProvider] = useState<'claude' | 'openai'>('claude');
   const endRef = useRef<HTMLDivElement | null>(null);
   const mutation = useChatMutation();
 
@@ -30,10 +38,13 @@ export default function AIChat({ patientId }: { patientId?: string }) {
     setMessages((m) => [...m, { role: 'user', content: text }]);
     setInput('');
     try {
-      const r = await mutation.mutateAsync({ message: text, patientId });
+      const r = await mutation.mutateAsync({ message: text, patientId, provider });
       setMessages((m) => [...m, { role: 'assistant', content: r.reply }]);
     } catch (e) {
-      setMessages((m) => [...m, { role: 'assistant', content: `Sorry — request failed (${apiErrorMessage(e)}).` }]);
+      setMessages((m) => [
+        ...m,
+        { role: 'assistant', content: `Sorry — request failed (${apiErrorMessage(e)}).` },
+      ]);
     }
   }
 
@@ -47,6 +58,14 @@ export default function AIChat({ patientId }: { patientId?: string }) {
             Ask anything about your health
           </div>
         </div>
+        <select
+          value={provider}
+          onChange={(e) => setProvider(e.target.value as 'claude' | 'openai')}
+          className="text-sm border border-slate-200 rounded px-2 py-1"
+        >
+          <option value="claude">Claude</option>
+          <option value="openai">GPT-4</option>
+        </select>
       </div>
 
       <div className="flex-1 overflow-y-auto pr-1 space-y-3">
@@ -57,7 +76,7 @@ export default function AIChat({ patientId }: { patientId?: string }) {
                 'max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-relaxed',
                 m.role === 'user'
                   ? 'bg-clinical-500 text-white rounded-br-sm'
-                  : 'bg-slate-100 text-slate-800 rounded-bl-sm'
+                  : 'bg-slate-100 text-slate-800 rounded-bl-sm',
               ].join(' ')}
             >
               {m.content}

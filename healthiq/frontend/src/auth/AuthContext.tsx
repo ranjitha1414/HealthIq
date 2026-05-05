@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode
-} from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api, getToken, setToken } from '../lib/api';
 
 export type Role = 'PATIENT' | 'CLINICIAN' | 'ADMIN';
@@ -35,10 +28,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // restore session from token
   useEffect(() => {
     const token = getToken();
-    if (!token) { setLoading(false); return; }
-    api.get<{ user: AuthUser }>('/auth/me')
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    api
+      .get<{ user: AuthUser }>('/auth/me')
       .then((r) => setUser(r.data.user))
-      .catch(() => { setToken(null); setUser(null); })
+      .catch(() => {
+        setToken(null);
+        setUser(null);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -49,8 +49,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r.data.user;
   }
 
-  async function register(email: string, password: string, name: string, role: Role = 'CLINICIAN'): Promise<AuthUser> {
-    const r = await api.post<{ token: string; user: AuthUser }>('/auth/register', { email, password, name, role });
+  async function register(
+    email: string,
+    password: string,
+    name: string,
+    role: Role = 'CLINICIAN'
+  ): Promise<AuthUser> {
+    const r = await api.post<{ token: string; user: AuthUser }>('/auth/register', {
+      email,
+      password,
+      name,
+      role,
+    });
     setToken(r.data.token);
     setUser(r.data.user);
     return r.data.user;

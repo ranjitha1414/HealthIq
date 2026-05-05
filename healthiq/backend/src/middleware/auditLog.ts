@@ -27,8 +27,8 @@ export function auditLog(req: Request, res: Response, next: NextFunction): void 
           patientId,
           status: res.statusCode,
           ip: (req.ip || req.socket.remoteAddress || '').toString(),
-          userAgent: req.get('user-agent') || ''
-        }
+          userAgent: req.get('user-agent') || '',
+        },
       })
       .catch((e: unknown) => {
         // never crash because audit logging failed

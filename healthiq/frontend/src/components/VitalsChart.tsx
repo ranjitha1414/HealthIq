@@ -1,14 +1,21 @@
 import {
-  ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  Legend,
 } from 'recharts';
 
 const seriesConfig: Record<string, { label: string; color: string }> = {
-  hr:        { label: 'Heart rate (bpm)', color: '#1f6feb' },
-  systolic:  { label: 'Systolic BP',      color: '#ef4444' },
-  diastolic: { label: 'Diastolic BP',     color: '#f59e0b' },
-  glucose:   { label: 'Glucose (mg/dL)',  color: '#10b981' },
-  steps:     { label: 'Steps',            color: '#8b5cf6' },
-  sleepHrs:  { label: 'Sleep (hrs)',      color: '#0ea5e9' }
+  hr: { label: 'Heart rate (bpm)', color: '#1f6feb' },
+  systolic: { label: 'Systolic BP', color: '#ef4444' },
+  diastolic: { label: 'Diastolic BP', color: '#f59e0b' },
+  glucose: { label: 'Glucose (mg/dL)', color: '#10b981' },
+  steps: { label: 'Steps', color: '#8b5cf6' },
+  sleepHrs: { label: 'Sleep (hrs)', color: '#0ea5e9' },
 };
 
 export interface VitalsChartProps {
@@ -19,7 +26,10 @@ export interface VitalsChartProps {
 }
 
 export default function VitalsChart({
-  data, keys = ['hr', 'systolic', 'diastolic'], height = 260, title = 'Vitals over time'
+  data,
+  keys = ['hr', 'systolic', 'diastolic'],
+  height = 260,
+  title = 'Vitals over time',
 }: VitalsChartProps) {
   return (
     <div className="card">
@@ -36,7 +46,12 @@ export default function VitalsChart({
             <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="date"
-              tickFormatter={(v) => new Date(String(v)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+              tickFormatter={(v) =>
+                new Date(String(v)).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                })
+              }
               tick={{ fontSize: 11, fill: '#64748b' }}
               axisLine={{ stroke: '#cbd5e1' }}
               tickLine={false}
@@ -47,7 +62,7 @@ export default function VitalsChart({
                 fontSize: 12,
                 borderRadius: 8,
                 border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 14px rgba(15,23,42,0.08)'
+                boxShadow: '0 4px 14px rgba(15,23,42,0.08)',
               }}
               labelFormatter={(v) => new Date(String(v)).toLocaleDateString()}
             />

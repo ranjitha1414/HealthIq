@@ -4,16 +4,32 @@ import type { ReactNode } from 'react';
 type Tone = 'warning' | 'danger' | 'info' | 'success';
 
 const styles: Record<Tone, { bg: string; icon: LucideIcon; iconColor: string }> = {
-  warning: { bg: 'bg-amber-50 border-amber-200 text-amber-800',           icon: AlertTriangle, iconColor: 'text-amber-500' },
-  danger:  { bg: 'bg-red-50 border-red-200 text-red-800',                 icon: AlertTriangle, iconColor: 'text-red-500' },
-  info:    { bg: 'bg-clinical-50 border-clinical-100 text-clinical-700',  icon: Info,          iconColor: 'text-clinical-500' },
-  success: { bg: 'bg-emerald-50 border-emerald-200 text-emerald-700',     icon: CheckCircle2,  iconColor: 'text-emerald-500' }
+  warning: {
+    bg: 'bg-amber-50 border-amber-200 text-amber-800',
+    icon: AlertTriangle,
+    iconColor: 'text-amber-500',
+  },
+  danger: {
+    bg: 'bg-red-50 border-red-200 text-red-800',
+    icon: AlertTriangle,
+    iconColor: 'text-red-500',
+  },
+  info: {
+    bg: 'bg-clinical-50 border-clinical-100 text-clinical-700',
+    icon: Info,
+    iconColor: 'text-clinical-500',
+  },
+  success: {
+    bg: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+    icon: CheckCircle2,
+    iconColor: 'text-emerald-500',
+  },
 };
 
 export default function AlertBanner({
   tone = 'info',
   title,
-  children
+  children,
 }: {
   tone?: Tone;
   title?: string;

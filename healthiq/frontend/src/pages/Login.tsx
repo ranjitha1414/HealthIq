@@ -9,13 +9,13 @@ import { apiErrorMessage } from '../lib/api';
 
 const schema = z.object({
   email: z.string().email('Enter a valid email'),
-  password: z.string().min(1, 'Required')
+  password: z.string().min(1, 'Required'),
 });
 type Values = z.infer<typeof schema>;
 
 const DEMO_ACCOUNTS = [
-  { email: 'maya@healthiq.demo',     label: 'Patient — Maya' },
-  { email: 'dr.lena@healthiq.demo',  label: 'Clinician — Dr. Lena' }
+  { email: 'maya@healthiq.demo', label: 'Patient — Maya' },
+  { email: 'dr.lena@healthiq.demo', label: 'Clinician — Dr. Lena' },
 ];
 
 export default function LoginPage() {
@@ -26,7 +26,10 @@ export default function LoginPage() {
   const from = (loc.state as { from?: string })?.from || '/';
 
   const {
-    register, handleSubmit, formState: { errors, isSubmitting }, setValue
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setValue,
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   if (user) return <Navigate to={from} replace />;
@@ -59,19 +62,36 @@ export default function LoginPage() {
         <div className="card">
           <div className="text-lg font-semibold text-slate-900">Sign in</div>
           <div className="text-sm text-slate-500 mt-1">
-            New here? <Link className="text-clinical-600 hover:underline" to="/register">Create a clinician account</Link>
+            New here?{' '}
+            <Link className="text-clinical-600 hover:underline" to="/register">
+              Create a clinician account
+            </Link>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
             <div>
               <label className="text-xs font-medium text-slate-600">Email</label>
-              <input type="email" autoComplete="email" className="input mt-1" {...register('email')} />
-              {errors.email && <div className="text-xs text-red-600 mt-1">{errors.email.message}</div>}
+              <input
+                type="email"
+                autoComplete="email"
+                className="input mt-1"
+                {...register('email')}
+              />
+              {errors.email && (
+                <div className="text-xs text-red-600 mt-1">{errors.email.message}</div>
+              )}
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600">Password</label>
-              <input type="password" autoComplete="current-password" className="input mt-1" {...register('password')} />
-              {errors.password && <div className="text-xs text-red-600 mt-1">{errors.password.message}</div>}
+              <input
+                type="password"
+                autoComplete="current-password"
+                className="input mt-1"
+                {...register('password')}
+              />
+              {errors.password && (
+                <div className="text-xs text-red-600 mt-1">{errors.password.message}</div>
+              )}
             </div>
 
             {serverError && (
@@ -87,7 +107,9 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 pt-4 border-t border-slate-100">
-            <div className="text-xs font-medium text-slate-500 mb-2">Demo accounts (password: password123)</div>
+            <div className="text-xs font-medium text-slate-500 mb-2">
+              Demo accounts (password: password123)
+            </div>
             <div className="flex flex-wrap gap-2">
               {DEMO_ACCOUNTS.map((d) => (
                 <button

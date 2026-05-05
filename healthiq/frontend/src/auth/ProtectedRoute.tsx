@@ -2,13 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth, type Role } from './AuthContext';
 import type { ReactNode } from 'react';
 
-export function ProtectedRoute({
-  children,
-  allow
-}: {
-  children: ReactNode;
-  allow?: Role[];
-}) {
+export function ProtectedRoute({ children, allow }: { children: ReactNode; allow?: Role[] }) {
   const { user, loading } = useAuth();
   const loc = useLocation();
 

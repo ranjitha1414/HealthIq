@@ -1,4 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
+import type { RiskScore } from '@prisma/client';
 import { prisma } from '../lib/prisma.js';
 import { requireAuth, requirePatientAccess } from '../middleware/requireAuth.js';
 
@@ -10,7 +11,9 @@ function parseStringArray(v: unknown): string[] {
   try {
     const parsed = JSON.parse(v);
     return Array.isArray(parsed) ? parsed : [];
-  } catch { return []; }
+  } catch {
+    return [];
+  }
 }
 
 router.get(
@@ -21,7 +24,7 @@ router.get(
     try {
       const profile = await prisma.riskProfile.findUnique({
         where: { patientId: req.params.id },
-        include: { scores: { orderBy: { position: 'asc' } } }
+        include: { scores: { orderBy: { position: 'asc' } } },
       });
       if (!profile) {
         res.status(404).json({ error: 'No risk profile for patient' });
@@ -29,15 +32,17 @@ router.get(
       }
       res.json({
         summary: profile.summary,
-        scores: profile.scores.map((s: any) => ({
+        scores: profile.scores.map((s: RiskScore) => ({
           name: s.name,
           value: s.value,
           unit: s.unit,
           level: s.level,
-          drivers: parseStringArray(s.drivers)
-        }))
+          drivers: parseStringArray(s.drivers),
+        })),
       });
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 

@@ -20,19 +20,26 @@ describe('Zod input validation', () => {
   describe('registerSchema', () => {
     it('accepts a valid clinician registration', () => {
       const r = registerSchema.safeParse({
-        email: 'doc@x.com', password: 'longenoughpw', name: 'Doc', role: 'CLINICIAN'
+        email: 'doc@x.com',
+        password: 'longenoughpw',
+        name: 'Doc',
+        role: 'CLINICIAN',
       });
       expect(r.success).toBe(true);
     });
     it('rejects short passwords', () => {
       const r = registerSchema.safeParse({
-        email: 'doc@x.com', password: 'short', name: 'Doc'
+        email: 'doc@x.com',
+        password: 'short',
+        name: 'Doc',
       });
       expect(r.success).toBe(false);
     });
     it('defaults role to CLINICIAN when omitted', () => {
       const r = registerSchema.safeParse({
-        email: 'doc@x.com', password: 'longenoughpw', name: 'Doc'
+        email: 'doc@x.com',
+        password: 'longenoughpw',
+        name: 'Doc',
       });
       expect(r.success).toBe(true);
       if (r.success) expect(r.data.role).toBe('CLINICIAN');

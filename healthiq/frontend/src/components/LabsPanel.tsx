@@ -1,10 +1,20 @@
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { useInterpretLabsMutation, type InterpretLabsResponse, type LabsResponse } from '../hooks/useHealth';
+import {
+  useInterpretLabsMutation,
+  type InterpretLabsResponse,
+  type LabsResponse,
+} from '../hooks/useHealth';
 import { flagToPill, formatDate } from '../lib/format';
 import { apiErrorMessage } from '../lib/api';
 
-export default function LabsPanel({ patientId, labs }: { patientId: string; labs: LabsResponse | undefined }) {
+export default function LabsPanel({
+  patientId,
+  labs,
+}: {
+  patientId: string;
+  labs: LabsResponse | undefined;
+}) {
   const [interp, setInterp] = useState<InterpretLabsResponse | { summary: string } | null>(null);
   const mutation = useInterpretLabsMutation();
 
@@ -66,7 +76,9 @@ export default function LabsPanel({ patientId, labs }: { patientId: string; labs
                   {r.value} <span className="text-xs text-slate-500">{r.unit}</span>
                 </td>
                 <td className="py-2.5 px-2 text-slate-500 text-xs">{r.refRange}</td>
-                <td className="py-2.5 px-2"><span className={flagToPill(r.flag)}>{r.flag}</span></td>
+                <td className="py-2.5 px-2">
+                  <span className={flagToPill(r.flag)}>{r.flag}</span>
+                </td>
               </tr>
             ))}
           </tbody>

@@ -17,8 +17,12 @@ function Ring({ value, level, max = 100 }: { value: number; level: RiskLevel; ma
     <svg width="64" height="64" viewBox="0 0 64 64" className="shrink-0">
       <circle cx="32" cy="32" r={radius} stroke="#e2e8f0" strokeWidth="6" fill="none" />
       <circle
-        cx="32" cy="32" r={radius}
-        stroke={ringColor(level)} strokeWidth="6" fill="none"
+        cx="32"
+        cy="32"
+        r={radius}
+        stroke={ringColor(level)}
+        strokeWidth="6"
+        fill="none"
         strokeDasharray={`${dash} ${circ - dash}`}
         strokeLinecap="round"
         transform="rotate(-90 32 32)"
@@ -37,7 +41,9 @@ export default function RiskScores({ data }: { data: RiskResponse | undefined })
       <div className="flex items-center justify-between mb-4">
         <div>
           <div className="card-title">Risk profile</div>
-          <div className="text-base font-semibold text-slate-900 mt-1">Predicted by HealthIQ models</div>
+          <div className="text-base font-semibold text-slate-900 mt-1">
+            Predicted by HealthIQ models
+          </div>
         </div>
         <ShieldAlert size={16} className="text-clinical-500" />
       </div>
@@ -45,19 +51,29 @@ export default function RiskScores({ data }: { data: RiskResponse | undefined })
       <div className="space-y-4">
         {data.scores.map((s) => (
           <div key={s.name} className="flex gap-4 items-start">
-            <Ring value={s.value} level={s.level} max={s.unit === '%' ? 100 : Math.max(10, s.value * 2)} />
+            <Ring
+              value={s.value}
+              level={s.level}
+              max={s.unit === '%' ? 100 : Math.max(10, s.value * 2)}
+            />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <div className="font-medium text-slate-900 text-sm">{s.name}</div>
                 <span className={levelToPill(s.level)}>{s.level}</span>
               </div>
               <div className="text-xs text-slate-500 mt-0.5">
-                Score: <span className="tabular-nums">{s.value}{s.unit && ` ${s.unit}`}</span>
+                Score:{' '}
+                <span className="tabular-nums">
+                  {s.value}
+                  {s.unit && ` ${s.unit}`}
+                </span>
               </div>
               {s.drivers?.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {s.drivers.map((d) => (
-                    <span key={d} className="pill-gray">{d}</span>
+                    <span key={d} className="pill-gray">
+                      {d}
+                    </span>
                   ))}
                 </div>
               )}

@@ -15,7 +15,11 @@ export interface Patient {
   avatarColor: string;
 }
 
-export interface VitalsSummaryItem { value: number | string; unit: string; trend: string }
+export interface VitalsSummaryItem {
+  value: number | string;
+  unit: string;
+  trend: string;
+}
 export interface VitalsResponse {
   summary: {
     heartRate: VitalsSummaryItem;
@@ -25,12 +29,29 @@ export interface VitalsResponse {
     sleep: VitalsSummaryItem;
     steps: VitalsSummaryItem;
   };
-  series: Array<{ date: string; hr: number; systolic: number; diastolic: number; glucose: number; steps: number; sleepHrs: number }>;
+  series: Array<{
+    date: string;
+    hr: number;
+    systolic: number;
+    diastolic: number;
+    glucose: number;
+    steps: number;
+    sleepHrs: number;
+  }>;
 }
 
 export type LabFlag = 'normal' | 'low' | 'high' | 'critical';
-export interface LabResult { name: string; value: number; unit: string; refRange: string; flag: LabFlag }
-export interface LabsResponse { panelDate: string; results: LabResult[] }
+export interface LabResult {
+  name: string;
+  value: number;
+  unit: string;
+  refRange: string;
+  flag: LabFlag;
+}
+export interface LabsResponse {
+  panelDate: string;
+  results: LabResult[];
+}
 
 export type InteractionRisk = 'low' | 'moderate' | 'high';
 export interface Medication {
@@ -44,8 +65,17 @@ export interface Medication {
 }
 
 export type RiskLevel = 'low' | 'moderate' | 'elevated' | 'high';
-export interface RiskScore { name: string; value: number; unit: string; level: RiskLevel; drivers: string[] }
-export interface RiskResponse { summary: string; scores: RiskScore[] }
+export interface RiskScore {
+  name: string;
+  value: number;
+  unit: string;
+  level: RiskLevel;
+  drivers: string[];
+}
+export interface RiskResponse {
+  summary: string;
+  scores: RiskScore[];
+}
 
 export type AppointmentStatus = 'upcoming' | 'completed' | 'cancelled';
 export interface Appointment {
@@ -58,9 +88,20 @@ export interface Appointment {
   status: AppointmentStatus;
 }
 
-export interface CareTeamMember { name: string; role: string; phone: string; email: string }
+export interface CareTeamMember {
+  name: string;
+  role: string;
+  phone: string;
+  email: string;
+}
 
-export interface ChatResponse { reply: string; patientId: string | null; generatedAt: string }
+export interface ChatResponse {
+  reply: string;
+  patientId: string | null;
+  generatedAt: string;
+  mode?: string;
+  ragUsed?: boolean;
+}
 export interface InterpretLabsResponse {
   patientId: string;
   panelDate: string;
@@ -78,7 +119,7 @@ export function usePatients(enabled = true): UseQueryResult<Patient[]> {
   return useQuery({
     queryKey: ['patients'],
     queryFn: () => getJson<Patient[]>('/patients'),
-    enabled
+    enabled,
   });
 }
 
@@ -86,7 +127,7 @@ export function usePatient(id: string | undefined) {
   return useQuery({
     queryKey: ['patient', id],
     queryFn: () => getJson<Patient>(`/patients/${id}`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -94,7 +135,7 @@ export function useVitals(id: string | undefined) {
   return useQuery({
     queryKey: ['vitals', id],
     queryFn: () => getJson<VitalsResponse>(`/patients/${id}/vitals`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -102,7 +143,7 @@ export function useLabs(id: string | undefined) {
   return useQuery({
     queryKey: ['labs', id],
     queryFn: () => getJson<LabsResponse>(`/patients/${id}/labs`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -110,7 +151,7 @@ export function useMedications(id: string | undefined) {
   return useQuery({
     queryKey: ['medications', id],
     queryFn: () => getJson<Medication[]>(`/patients/${id}/medications`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -118,7 +159,7 @@ export function useRisk(id: string | undefined) {
   return useQuery({
     queryKey: ['risk', id],
     queryFn: () => getJson<RiskResponse>(`/patients/${id}/risk`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -126,7 +167,7 @@ export function useAppointments(id: string | undefined) {
   return useQuery({
     queryKey: ['appointments', id],
     queryFn: () => getJson<Appointment[]>(`/patients/${id}/appointments`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
@@ -134,20 +175,20 @@ export function useCareTeam(id: string | undefined) {
   return useQuery({
     queryKey: ['care-team', id],
     queryFn: () => getJson<CareTeamMember[]>(`/patients/${id}/care-team`),
-    enabled: !!id
+    enabled: !!id,
   });
 }
 
 export function useChatMutation() {
   return useMutation({
-    mutationFn: (vars: { message: string; patientId?: string }) =>
-      api.post<ChatResponse>('/ai/chat', vars).then((r) => r.data)
+    mutationFn: (vars: { message: string; patientId?: string; provider?: 'claude' | 'openai' }) =>
+      api.post<ChatResponse>('/ai/chat', vars).then((r) => r.data),
   });
 }
 
 export function useInterpretLabsMutation() {
   return useMutation({
     mutationFn: (vars: { patientId: string }) =>
-      api.post<InterpretLabsResponse>('/ai/interpret-labs', vars).then((r) => r.data)
+      api.post<InterpretLabsResponse>('/ai/interpret-labs', vars).then((r) => r.data),
   });
 }

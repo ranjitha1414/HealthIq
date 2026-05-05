@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -13,7 +14,8 @@ export default {
           200: '#c7dcec',
           500: '#1f6feb',
           600: '#1856bd',
-          700: '#13449a'
+          700: '#13449a',
+          900: '#102a56'
         }
       },
       boxShadow: {

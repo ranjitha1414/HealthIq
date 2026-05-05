@@ -4,7 +4,7 @@ import type { Patient, RiskResponse } from '../hooks/useHealth';
 
 export default function PatientList({
   patients = [],
-  riskById = {}
+  riskById = {},
 }: {
   patients: Patient[];
   riskById: Record<string, RiskResponse | undefined>;
@@ -14,7 +14,9 @@ export default function PatientList({
       <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
           <div className="card-title">Patient panel</div>
-          <div className="text-base font-semibold text-slate-900 mt-1">{patients.length} patients</div>
+          <div className="text-base font-semibold text-slate-900 mt-1">
+            {patients.length} patients
+          </div>
         </div>
         <div className="text-xs text-slate-500">Sorted by highest risk</div>
       </div>
@@ -53,7 +55,9 @@ export default function PatientList({
                   <td className="px-5 py-3">
                     <div className="flex flex-wrap gap-1">
                       {p.primaryConditions.map((c) => (
-                        <span key={c} className="pill-blue">{c}</span>
+                        <span key={c} className="pill-blue">
+                          {c}
+                        </span>
                       ))}
                     </div>
                   </td>
@@ -61,7 +65,9 @@ export default function PatientList({
                     {top ? (
                       <div className="flex items-center gap-2">
                         <span className={levelToPill(top.level)}>{top.level}</span>
-                        <span className="text-xs text-slate-500 truncate max-w-[180px]">{top.name}</span>
+                        <span className="text-xs text-slate-500 truncate max-w-[180px]">
+                          {top.name}
+                        </span>
                       </div>
                     ) : (
                       <span className="text-xs text-slate-400">—</span>

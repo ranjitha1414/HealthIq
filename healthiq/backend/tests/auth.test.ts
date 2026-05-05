@@ -20,14 +20,24 @@ describe('auth helpers', () => {
   });
 
   it('signs and verifies a JWT round-trip', () => {
-    const token = signToken({ sub: 'u-1', email: 'alice@example.com', role: 'CLINICIAN' as const, patientId: null });
+    const token = signToken({
+      sub: 'u-1',
+      email: 'alice@example.com',
+      role: 'CLINICIAN' as const,
+      patientId: null,
+    });
     const decoded = verifyToken(token);
     expect(decoded.sub).toBe('u-1');
     expect(decoded.role).toBe('CLINICIAN');
   });
 
   it('throws when verifying a tampered token', () => {
-    const token = signToken({ sub: 'u-1', email: 'alice@example.com', role: 'PATIENT' as const, patientId: 'p-1' });
+    const token = signToken({
+      sub: 'u-1',
+      email: 'alice@example.com',
+      role: 'PATIENT' as const,
+      patientId: 'p-1',
+    });
     expect(() => verifyToken(token + 'tampered')).toThrow();
   });
 });

@@ -12,7 +12,7 @@ router.get(
     try {
       const meds = await prisma.medication.findMany({
         where: { patientId: req.params.id },
-        orderBy: { name: 'asc' }
+        orderBy: { name: 'asc' },
       });
       res.json(
         meds.map((m) => ({
@@ -22,10 +22,12 @@ router.get(
           indication: m.indication,
           adherencePct: m.adherencePct,
           refillDate: m.refillDate.toISOString().slice(0, 10),
-          interactionRisk: m.interactionRisk
+          interactionRisk: m.interactionRisk,
         }))
       );
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 

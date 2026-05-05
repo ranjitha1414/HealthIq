@@ -12,7 +12,7 @@ router.get(
     try {
       const panel = await prisma.labPanel.findUnique({
         where: { patientId: req.params.id },
-        include: { results: true }
+        include: { results: true },
       });
       if (!panel) {
         res.status(404).json({ error: 'No labs for patient' });
@@ -25,10 +25,12 @@ router.get(
           value: r.value,
           unit: r.unit,
           refRange: r.refRange,
-          flag: r.flag
-        }))
+          flag: r.flag,
+        })),
       });
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 
