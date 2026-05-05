@@ -16,8 +16,8 @@ export default function ClinicianDashboard() {
     queries: (patientsQ.data ?? []).map((p) => ({
       queryKey: ['risk', p.id],
       queryFn: () => api.get<RiskResponse>(`/patients/${p.id}/risk`).then((r) => r.data),
-      staleTime: 30_000
-    }))
+      staleTime: 30_000,
+    })),
   });
 
   const riskById = useMemo<Record<string, RiskResponse | undefined>>(() => {
@@ -62,19 +62,41 @@ export default function ClinicianDashboard() {
         <div className="text-sm text-slate-500">Today</div>
         <div className="text-2xl font-semibold text-slate-900 mt-1">Clinician dashboard</div>
         <div className="text-sm text-slate-500 mt-1">
-          {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+          {new Date().toLocaleDateString(undefined, {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+          })}
         </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard icon={Users}         label="Total patients"     value={stats.total} />
-        <StatCard icon={ShieldAlert}   label="High-risk"          value={stats.highRisk} trend={stats.highRisk > 0 ? 'high' : 'normal'} />
-        <StatCard icon={AlertTriangle} label="Elevated risk"      value={stats.elevated} trend={stats.elevated > 0 ? 'elevated' : 'normal'} />
-        <StatCard icon={HeartPulse}    label="Adherence concerns" value={stats.adherenceConcerns} trend={stats.adherenceConcerns > 0 ? 'low' : 'normal'} />
+        <StatCard icon={Users} label="Total patients" value={stats.total} />
+        <StatCard
+          icon={ShieldAlert}
+          label="High-risk"
+          value={stats.highRisk}
+          trend={stats.highRisk > 0 ? 'high' : 'normal'}
+        />
+        <StatCard
+          icon={AlertTriangle}
+          label="Elevated risk"
+          value={stats.elevated}
+          trend={stats.elevated > 0 ? 'elevated' : 'normal'}
+        />
+        <StatCard
+          icon={HeartPulse}
+          label="Adherence concerns"
+          value={stats.adherenceConcerns}
+          trend={stats.adherenceConcerns > 0 ? 'low' : 'normal'}
+        />
       </div>
 
       {stats.highRisk > 0 && (
-        <AlertBanner tone="danger" title={`${stats.highRisk} patient${stats.highRisk > 1 ? 's' : ''} flagged high-risk`}>
+        <AlertBanner
+          tone="danger"
+          title={`${stats.highRisk} patient${stats.highRisk > 1 ? 's' : ''} flagged high-risk`}
+        >
           Review the panel below — top of the list is sorted by risk severity.
         </AlertBanner>
       )}

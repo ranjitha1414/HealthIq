@@ -10,7 +10,7 @@ import { apiErrorMessage } from '../lib/api';
 const schema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Enter a valid email'),
-  password: z.string().min(8, 'At least 8 characters')
+  password: z.string().min(8, 'At least 8 characters'),
 });
 type Values = z.infer<typeof schema>;
 
@@ -20,7 +20,9 @@ export default function RegisterPage() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
-    register, handleSubmit, formState: { errors, isSubmitting }
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   if (user) return <Navigate to="/" replace />;
@@ -48,24 +50,43 @@ export default function RegisterPage() {
         <div className="card">
           <div className="text-lg font-semibold text-slate-900">Create a clinician account</div>
           <div className="text-sm text-slate-500 mt-1">
-            Already have an account? <Link className="text-clinical-600 hover:underline" to="/login">Sign in</Link>
+            Already have an account?{' '}
+            <Link className="text-clinical-600 hover:underline" to="/login">
+              Sign in
+            </Link>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
             <div>
               <label className="text-xs font-medium text-slate-600">Name</label>
               <input type="text" autoComplete="name" className="input mt-1" {...register('name')} />
-              {errors.name && <div className="text-xs text-red-600 mt-1">{errors.name.message}</div>}
+              {errors.name && (
+                <div className="text-xs text-red-600 mt-1">{errors.name.message}</div>
+              )}
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600">Email</label>
-              <input type="email" autoComplete="email" className="input mt-1" {...register('email')} />
-              {errors.email && <div className="text-xs text-red-600 mt-1">{errors.email.message}</div>}
+              <input
+                type="email"
+                autoComplete="email"
+                className="input mt-1"
+                {...register('email')}
+              />
+              {errors.email && (
+                <div className="text-xs text-red-600 mt-1">{errors.email.message}</div>
+              )}
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600">Password</label>
-              <input type="password" autoComplete="new-password" className="input mt-1" {...register('password')} />
-              {errors.password && <div className="text-xs text-red-600 mt-1">{errors.password.message}</div>}
+              <input
+                type="password"
+                autoComplete="new-password"
+                className="input mt-1"
+                {...register('password')}
+              />
+              {errors.password && (
+                <div className="text-xs text-red-600 mt-1">{errors.password.message}</div>
+              )}
             </div>
 
             {serverError && (

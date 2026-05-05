@@ -1,6 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { Role } from '@prisma/client';
-import { verifyToken, type JwtPayload } from '../lib/auth.js';
+import { verifyToken, type JwtPayload, type Role } from '../lib/auth.js';
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace

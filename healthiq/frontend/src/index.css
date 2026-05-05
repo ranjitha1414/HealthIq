@@ -3,22 +3,29 @@
 @tailwind utilities;
 
 :root { color-scheme: light; }
+html.dark { color-scheme: dark; }
 html, body, #root { height: 100%; }
+
+@layer base {
+  html.dark {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @layer components {
-  .card { @apply bg-white rounded-xl shadow-card border border-slate-100 p-5; }
-  .card-title { @apply text-sm font-semibold text-slate-500 uppercase tracking-wide; }
+  .card { @apply bg-white dark:bg-black rounded-xl shadow-card dark:shadow-none border border-slate-100 dark:border-white/10 p-5 dark:text-white; }
+  .card-title { @apply text-sm font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wide; }
   .pill { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full; }
-  .pill-green { @apply pill bg-emerald-50 text-emerald-700; }
-  .pill-amber { @apply pill bg-amber-50 text-amber-700; }
-  .pill-red   { @apply pill bg-red-50 text-red-700; }
-  .pill-blue  { @apply pill bg-clinical-50 text-clinical-700; }
-  .pill-gray  { @apply pill bg-slate-100 text-slate-600; }
-  .input { @apply w-full px-3 py-2 text-sm rounded-lg bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-clinical-500/20 focus:border-clinical-500; }
+  .pill-green { @apply pill bg-emerald-50 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-100; }
+  .pill-amber { @apply pill bg-amber-50 dark:bg-amber-900 text-amber-700 dark:text-amber-100; }
+  .pill-red   { @apply pill bg-red-50 dark:bg-red-900 text-red-700 dark:text-red-100; }
+  .pill-blue  { @apply pill bg-slate-100 dark:bg-white text-slate-800 dark:text-black; }
+  .pill-gray  { @apply pill bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-300; }
+  .input { @apply w-full px-3 py-2 text-sm rounded-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-clinical-500/20 focus:border-clinical-500; }
   .btn-primary { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-clinical-500 text-white text-sm font-medium hover:bg-clinical-600 disabled:opacity-60 disabled:cursor-not-allowed; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/10; }
 }

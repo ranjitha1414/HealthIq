@@ -12,7 +12,7 @@ import PatientDetail from './pages/PatientDetail';
 
 function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-full bg-slate-50">
+    <div className="flex h-full bg-white text-slate-900 dark:bg-black dark:text-white">
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar />
@@ -25,21 +25,23 @@ function AppShell({ children }: { children: React.ReactNode }) {
 function RoleHome() {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role === 'PATIENT')   return <Navigate to="/me" replace />;
+  if (user.role === 'PATIENT') return <Navigate to="/me" replace />;
   return <Navigate to="/patients" replace />;
 }
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login"    element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
       <Route
         path="/"
         element={
           <ProtectedRoute>
-            <AppShell><RoleHome /></AppShell>
+            <AppShell>
+              <RoleHome />
+            </AppShell>
           </ProtectedRoute>
         }
       />
@@ -47,7 +49,9 @@ export default function App() {
         path="/me"
         element={
           <ProtectedRoute allow={['PATIENT']}>
-            <AppShell><PatientDashboard /></AppShell>
+            <AppShell>
+              <PatientDashboard />
+            </AppShell>
           </ProtectedRoute>
         }
       />
@@ -55,7 +59,9 @@ export default function App() {
         path="/patients"
         element={
           <ProtectedRoute allow={['CLINICIAN', 'ADMIN']}>
-            <AppShell><ClinicianDashboard /></AppShell>
+            <AppShell>
+              <ClinicianDashboard />
+            </AppShell>
           </ProtectedRoute>
         }
       />
@@ -63,7 +69,9 @@ export default function App() {
         path="/patients/:id"
         element={
           <ProtectedRoute allow={['CLINICIAN', 'ADMIN']}>
-            <AppShell><PatientDetail /></AppShell>
+            <AppShell>
+              <PatientDetail />
+            </AppShell>
           </ProtectedRoute>
         }
       />

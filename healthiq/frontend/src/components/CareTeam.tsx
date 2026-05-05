@@ -22,9 +22,16 @@ export default function CareTeam({ team = [] }: { team: CareTeamMember[] }) {
               <div className="text-sm font-medium text-slate-900 truncate">{m.name}</div>
               <div className="text-xs text-slate-500">{m.role}</div>
               <div className="text-xs text-slate-500 mt-1 flex items-center gap-3">
-                <span className="inline-flex items-center gap-1"><Phone size={11} />{m.phone}</span>
-                <a className="inline-flex items-center gap-1 hover:text-clinical-600 truncate" href={`mailto:${m.email}`}>
-                  <Mail size={11} />{m.email}
+                <span className="inline-flex items-center gap-1">
+                  <Phone size={11} />
+                  {m.phone}
+                </span>
+                <a
+                  className="inline-flex items-center gap-1 hover:text-clinical-600 truncate"
+                  href={`mailto:${m.email}`}
+                >
+                  <Mail size={11} />
+                  {m.email}
                 </a>
               </div>
             </div>

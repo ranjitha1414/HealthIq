@@ -12,7 +12,7 @@ router.get(
     try {
       const appts = await prisma.appointment.findMany({
         where: { patientId: req.params.id },
-        orderBy: { date: 'asc' }
+        orderBy: { date: 'asc' },
       });
       res.json(
         appts.map((a) => ({
@@ -22,10 +22,12 @@ router.get(
           with: a.with,
           type: a.type,
           modality: a.modality,
-          status: a.status
+          status: a.status,
         }))
       );
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 
@@ -37,12 +39,12 @@ router.get(
     try {
       const team = await prisma.careTeamMember.findMany({
         where: { patientId: req.params.id },
-        orderBy: { name: 'asc' }
+        orderBy: { name: 'asc' },
       });
-      res.json(
-        team.map((m) => ({ name: m.name, role: m.role, phone: m.phone, email: m.email }))
-      );
-    } catch (e) { next(e); }
+      res.json(team.map((m) => ({ name: m.name, role: m.role, phone: m.phone, email: m.email })));
+    } catch (e) {
+      next(e);
+    }
   }
 );
 

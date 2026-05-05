@@ -34,10 +34,10 @@ export async function ask({ system, user, maxTokens = 600 }: AskOpts): Promise<s
     model: env.ANTHROPIC_MODEL,
     max_tokens: maxTokens,
     system,
-    messages: [{ role: 'user', content: user }]
+    messages: [{ role: 'user', content: user }],
   });
   // Claude returns an array of content blocks; we only need the text
-  const textBlock = res.content.find((b: any) => b.type === 'text');
+  const textBlock = res.content.find((b) => b.type === 'text');
   if (textBlock && 'text' in textBlock) {
     return (textBlock as { type: 'text'; text: string }).text.trim();
   }

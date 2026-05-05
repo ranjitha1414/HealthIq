@@ -7,17 +7,18 @@ import { Activity, Plus, Check } from 'lucide-react';
 import { api, apiErrorMessage } from '../lib/api';
 
 // Frontend-side schema mirrors the backend's logReadingSchema.
-const schema = z.object({
-  systolic:  z.string().optional(),
-  diastolic: z.string().optional(),
-  hr:        z.string().optional(),
-  glucose:   z.string().optional(),
-  steps:     z.string().optional(),
-  sleepHrs:  z.string().optional()
-}).refine(
-  (v) => Object.values(v).some((x) => x !== undefined && x.toString().trim() !== ''),
-  { message: 'Enter at least one value' }
-);
+const schema = z
+  .object({
+    systolic: z.string().optional(),
+    diastolic: z.string().optional(),
+    hr: z.string().optional(),
+    glucose: z.string().optional(),
+    steps: z.string().optional(),
+    sleepHrs: z.string().optional(),
+  })
+  .refine((v) => Object.values(v).some((x) => x !== undefined && x.toString().trim() !== ''), {
+    message: 'Enter at least one value',
+  });
 type Values = z.infer<typeof schema>;
 
 function toNumber(v: string | undefined): number | undefined {
@@ -32,12 +33,14 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
-  { label, suffix, ...rest }: FieldProps, ref: Ref<HTMLInputElement>
+  { label, suffix, ...rest }: FieldProps,
+  ref: Ref<HTMLInputElement>
 ) {
   return (
     <label className="block">
       <div className="text-[11px] font-medium text-slate-500 mb-1">
-        {label}{suffix && <span className="text-slate-400 font-normal"> ({suffix})</span>}
+        {label}
+        {suffix && <span className="text-slate-400 font-normal"> ({suffix})</span>}
       </div>
       <input ref={ref} type="number" inputMode="decimal" className="input text-sm" {...rest} />
     </label>
@@ -50,7 +53,10 @@ export default function QuickAddReading({ patientId }: { patientId: string }) {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
-    register, handleSubmit, reset, formState: { errors }
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   const mutation = useMutation({
@@ -61,7 +67,7 @@ export default function QuickAddReading({ patientId }: { patientId: string }) {
       setSuccess(true);
       reset();
       setTimeout(() => setSuccess(false), 2000);
-    }
+    },
   });
 
   async function onSubmit(values: Values) {
@@ -69,16 +75,16 @@ export default function QuickAddReading({ patientId }: { patientId: string }) {
     const payload: Record<string, number> = {};
     const sys = toNumber(values.systolic);
     const dia = toNumber(values.diastolic);
-    const hr  = toNumber(values.hr);
+    const hr = toNumber(values.hr);
     const glu = toNumber(values.glucose);
     const stp = toNumber(values.steps);
     const slp = toNumber(values.sleepHrs);
-    if (sys !== undefined) payload.systolic  = sys;
+    if (sys !== undefined) payload.systolic = sys;
     if (dia !== undefined) payload.diastolic = dia;
-    if (hr  !== undefined) payload.hr        = hr;
-    if (glu !== undefined) payload.glucose   = glu;
-    if (stp !== undefined) payload.steps     = stp;
-    if (slp !== undefined) payload.sleepHrs  = slp;
+    if (hr !== undefined) payload.hr = hr;
+    if (glu !== undefined) payload.glucose = glu;
+    if (stp !== undefined) payload.steps = stp;
+    if (slp !== undefined) payload.sleepHrs = slp;
     try {
       await mutation.mutateAsync(payload);
     } catch (e) {
@@ -100,19 +106,27 @@ export default function QuickAddReading({ patientId }: { patientId: string }) {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Systolic"   suffix="mmHg"  {...register('systolic')} />
-          <Field label="Diastolic"  suffix="mmHg"  {...register('diastolic')} />
-          <Field label="Heart rate" suffix="bpm"   {...register('hr')} />
-          <Field label="Glucose"    suffix="mg/dL" {...register('glucose')} />
-          <Field label="Steps"                     {...register('steps')} />
-          <Field label="Sleep"      suffix="hrs"   {...register('sleepHrs')} step="0.1" />
+          <Field label="Systolic" suffix="mmHg" {...register('systolic')} />
+          <Field label="Diastolic" suffix="mmHg" {...register('diastolic')} />
+          <Field label="Heart rate" suffix="bpm" {...register('hr')} />
+          <Field label="Glucose" suffix="mg/dL" {...register('glucose')} />
+          <Field label="Steps" {...register('steps')} />
+          <Field label="Sleep" suffix="hrs" {...register('sleepHrs')} step="0.1" />
         </div>
 
         {errors.root && <div className="text-xs text-red-600">{errors.root.message}</div>}
         {serverError && <div className="text-xs text-red-600">{serverError}</div>}
 
         <button type="submit" disabled={mutation.isPending} className="btn-primary w-full">
-          {success ? <><Check size={14} /> Saved</> : <><Plus size={14} /> {mutation.isPending ? 'Saving…' : 'Save reading'}</>}
+          {success ? (
+            <>
+              <Check size={14} /> Saved
+            </>
+          ) : (
+            <>
+              <Plus size={14} /> {mutation.isPending ? 'Saving…' : 'Save reading'}
+            </>
+          )}
         </button>
       </form>
     </div>

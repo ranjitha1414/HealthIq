@@ -3,9 +3,9 @@ import { formatDate } from '../lib/format';
 import type { Medication, InteractionRisk } from '../hooks/useHealth';
 
 const interactionPill: Record<InteractionRisk, string> = {
-  low:      'pill-green',
+  low: 'pill-green',
   moderate: 'pill-amber',
-  high:     'pill-red'
+  high: 'pill-red',
 };
 
 function adherenceColor(pct: number): string {
@@ -20,7 +20,9 @@ export default function MedicationsList({ medications = [] }: { medications: Med
       <div className="flex items-center justify-between mb-4">
         <div>
           <div className="card-title">Medications</div>
-          <div className="text-base font-semibold text-slate-900 mt-1">{medications.length} active</div>
+          <div className="text-base font-semibold text-slate-900 mt-1">
+            {medications.length} active
+          </div>
         </div>
         <Pill size={16} className="text-clinical-500" />
       </div>
@@ -49,7 +51,10 @@ export default function MedicationsList({ medications = [] }: { medications: Med
                   <span className="tabular-nums font-medium text-slate-700">{m.adherencePct}%</span>
                 </div>
                 <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div className={`h-full ${adherenceColor(m.adherencePct)}`} style={{ width: `${m.adherencePct}%` }} />
+                  <div
+                    className={`h-full ${adherenceColor(m.adherencePct)}`}
+                    style={{ width: `${m.adherencePct}%` }}
+                  />
                 </div>
               </div>
               <div className="text-right shrink-0">

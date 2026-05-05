@@ -23,7 +23,7 @@ export default function AppointmentsList({ appointments = [] }: { appointments: 
                 'w-10 h-10 rounded-lg grid place-items-center shrink-0',
                 a.status === 'completed'
                   ? 'bg-emerald-50 text-emerald-600'
-                  : 'bg-clinical-50 text-clinical-600'
+                  : 'bg-clinical-50 text-clinical-600',
               ].join(' ')}
             >
               {a.status === 'completed' ? <Check size={16} /> : <CalendarDays size={16} />}

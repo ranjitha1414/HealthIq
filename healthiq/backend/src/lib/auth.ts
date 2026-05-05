@@ -1,10 +1,11 @@
 import bcrypt from 'bcryptjs';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { env } from './env.js';
-import type { Role } from '@prisma/client';
+
+export type Role = 'PATIENT' | 'CLINICIAN' | 'ADMIN';
 
 export interface JwtPayload {
-  sub: string;       // user id
+  sub: string; // user id
   email: string;
   role: Role;
   patientId?: string | null;

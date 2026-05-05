@@ -14,10 +14,10 @@ router.get(
       const limit = Math.min(Number(req.query.limit) || 100, 500);
       const logs = await prisma.auditLog.findMany({
         orderBy: { createdAt: 'desc' },
-        take: limit
+        take: limit,
       });
       res.json(
-        (logs as any[]).map((l) => ({
+        logs.map((l) => ({
           id: l.id,
           at: l.createdAt.toISOString(),
           user: { id: l.userId, email: l.userEmail, role: l.userRole },
@@ -26,10 +26,12 @@ router.get(
           patientId: l.patientId,
           status: l.status,
           ip: l.ip,
-          userAgent: l.userAgent
+          userAgent: l.userAgent,
         }))
       );
-    } catch (e) { next(e); }
+    } catch (e) {
+      next(e);
+    }
   }
 );
 

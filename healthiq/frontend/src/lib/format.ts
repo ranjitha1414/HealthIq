@@ -31,14 +31,23 @@ export function flagToPill(flag: string): FlagPill {
 
 export function levelToPill(level: string): FlagPill {
   switch (level) {
-    case 'high':       return 'pill-red';
+    case 'high':
+      return 'pill-red';
     case 'moderate':
-    case 'elevated':   return 'pill-amber';
-    case 'low':        return 'pill-green';
-    default:           return 'pill-gray';
+    case 'elevated':
+      return 'pill-amber';
+    case 'low':
+      return 'pill-green';
+    default:
+      return 'pill-gray';
   }
 }
 
 export function initials(name: string): string {
-  return name.split(' ').map((n) => n[0]).filter(Boolean).slice(0, 2).join('');
+  return name
+    .split(' ')
+    .map((n) => n[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('');
 }
